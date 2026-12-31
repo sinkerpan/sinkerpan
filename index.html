@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海默欣网球机器人：四家机构投资评估与巨匠销售合作分析</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6b4a'/><circle cx='16' cy='16' r='7' fill='%23f4f1c8'/></svg>">
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5c6773;
+      --line: #e4e8ee;
+      --paper: #f6f4ef;
+      --card: #ffffff;
+      --court: #1f6b4a;
+      --court-soft: #e7f3ec;
+      --clay: #b85c38;
+      --gold: #8a6a2f;
+      --navy: #1e3348;
+      --warn: #8a4b12;
+      --bad: #8d2f2f;
+      --ok: #1f6b4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 72px; }
+    header.hero {
+      background: linear-gradient(145deg, #163528 0%, #1f6b4a 58%, #2f8a62 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 34px 30px;
+      margin-bottom: 22px;
+    }
+    .kicker {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      opacity: 0.82;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 28px; line-height: 1.35; font-weight: 700; }
+    .hero p { margin-top: 12px; max-width: 820px; color: rgba(255,255,255,0.9); font-size: 15px; }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+    }
+    .meta span {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    nav.toc strong { display: block; margin-bottom: 8px; font-size: 14px; }
+    nav.toc a { color: var(--navy); text-decoration: none; margin-right: 14px; font-size: 14px; }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #edf1f5;
+    }
+    h3 { font-size: 17px; margin: 18px 0 8px; color: #243447; }
+    h4 { font-size: 15px; margin: 14px 0 6px; color: #314356; }
+    p { margin: 0 0 10px; font-size: 15px; }
+    ul, ol { margin: 0 0 12px 20px; }
+    li { margin-bottom: 6px; font-size: 15px; }
+    .lead { font-size: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 8px;
+    }
+    .score {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fbfcfd;
+    }
+    .score .name { font-weight: 700; font-size: 15px; }
+    .score .role { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+    .bar {
+      height: 8px;
+      background: #e8edf2;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .bar i { display: block; height: 100%; background: var(--court); }
+    .score .judge { font-size: 13px; color: #334155; }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin: 0 6px 6px 0;
+      background: var(--court-soft);
+      color: var(--court);
+      font-weight: 600;
+    }
+    .tag.warn { background: #f8efe3; color: var(--warn); }
+    .tag.bad { background: #f8e8e8; color: var(--bad); }
+    .tag.info { background: #e8eef6; color: var(--navy); }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 12px 0 16px;
+    }
+    .table-hint {
+      display: none;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 8px 0 -4px;
+    }
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    td.nowrap, th.nowrap { white-space: nowrap; }
+    th { background: #f3f6f8; color: #243447; font-weight: 650; }
+    .callout {
+      background: #f7faf8;
+      border-left: 4px solid var(--court);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0 14px;
+    }
+    .callout.warn {
+      background: #fbf7f1;
+      border-left-color: var(--clay);
+    }
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfcfd;
+    }
+    .box h4 { margin-top: 0; }
+    footer.note {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 6px;
+    }
+    .src { font-size: 13px; color: var(--muted); }
+    @media (max-width: 760px) {
+      h1 { font-size: 23px; }
+      header.hero, section { padding: 20px 16px; }
+      .grid, .two { grid-template-columns: 1fr; }
+      table { min-width: 640px; }
+      .table-hint { display: block; }
+    }
+    @media print {
+      body { background: #fff; }
+      .wrap { padding: 0; }
+      section, header.hero, nav.toc { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="kicker">投资与合作评估备忘录</div>
+      <h1>四家机构如何看待海默欣网球机器人，以及巨匠机器人能否形成销售合作</h1>
+      <p>以 BrainCo 强脑科技、辰锋资本、万天控股、国投创益四家机构各自的投资战略为基准，评估深圳市海默欣科技有限公司 NovaAceRobot 项目的可投性；并单独评估惠州巨匠机器人在销售与制造侧的合作可能性与方向。</p>
+      <div class="meta">
+        <span>评估基准日：2026年12月31日（北京时间）</span>
+        <span>标的：海默欣科技 / NovaAceRobot</span>
+        <span>材料来源：公开披露与公司公开介绍</span>
+        <span>性质：基于公开信息的策略判断，供商务沟通使用</span>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <strong>目录</strong>
+      <a href="#summary">总判断</a>
+      <a href="#target">项目画像</a>
+      <a href="#market">赛道位置</a>
+      <a href="#brainco">BrainCo</a>
+      <a href="#chenfeng">辰锋资本</a>
+      <a href="#wantian">万天控股</a>
+      <a href="#sdic">国投创益</a>
+      <a href="#jujon">巨匠合作</a>
+      <a href="#path">推进顺序</a>
+      <a href="#sources">依据与边界</a>
+    </nav>
+
+    <section id="summary">
+      <h2>一、总判断</h2>
+      <p class="lead">四家机构里，真正值得按“股权投资”推进的，优先是辰锋资本，其次是万天控股。BrainCo 更适合谈产业协同，国投创益与当前网球消费机器人项目的匹配度很低。惠州巨匠机器人不是这四家里的投资方，但在样机工程化、小批量制造和售后履约上，销售与供应链合作的现实机会高于多数财务融资。</p>
+
+      <div class="grid">
+        <div class="score">
+          <div class="name">辰锋资本</div>
+          <div class="role">早期精品投行 / 直投</div>
+          <div class="bar"><i style="width:62%"></i></div>
+          <div class="judge">匹配度 62。阶段、地域和赛道最接近，建议作为本轮资本沟通的第一站。更可能先以融资顾问或小额跟投切入。</div>
+        </div>
+        <div class="score">
+          <div class="name">万天控股</div>
+          <div class="role">上市公司产业资本</div>
+          <div class="bar"><i style="width:48%"></i></div>
+          <div class="judge">匹配度 48。机器人与消费场景叙事对得上，现金和主业压力会限制大额股权投入。更适合“小额战略合作 + 渠道试点”。</div>
+        </div>
+        <div class="score">
+          <div class="name">BrainCo 强脑科技</div>
+          <div class="role">产业公司战略投资部</div>
+          <div class="bar"><i style="width:26%"></i></div>
+          <div class="judge">匹配度 26。对方当前主线是脑机接口、康复和灵巧手，网球机器人缺少直接业务接口。可保留技术交流，不宜按财务主投来谈。</div>
+        </div>
+        <div class="score">
+          <div class="name">国投创益</div>
+          <div class="role">国家级乡村振兴产业基金</div>
+          <div class="bar"><i style="width:10%; background:#8d2f2f"></i></div>
+          <div class="judge">匹配度 10。使命、区域、阶段和产业门类都与消费级网球机器人偏离。本次对接人来自现代农业团队，按现有产品形态基本不具备立项条件。</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>对项目方的含义：</strong>当前公开信息显示，海默欣已完成三代功能样机、真实球场验证，公开资料中最新融资记录为“无”，Kickstarter 仍处于筹备口径。对机构来说，产品可以进入尽调，商业化证据还不够支撑成长期估值。先用众筹、订单和交付数据补齐验证，再向辰锋要资本方案、向万天要场景试点、向巨匠要制造与售后方案，路径更顺。
+      </div>
+
+      <p class="table-hint">表格可左右滑动查看完整内容</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>对象</th>
+            <th>本方可给什么</th>
+            <th>对方决策逻辑</th>
+            <th>建议动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>辰锋资本</td>
+            <td>融资方案、路演、可能的小额跟投</td>
+            <td>早期项目能否讲清增长故事、创始人执行力、后续能否被更大资本接住</td>
+            <td>提交完整 BP、样机视频、BOM、众筹计划，先谈 FA 或天使跟投</td>
+          </tr>
+          <tr>
+            <td>万天控股</td>
+            <td>战略合作、渠道、场景、有限股权</td>
+            <td>能否服务“人工智能及机器人”转型叙事，并控制现金消耗</td>
+            <td>以球场、俱乐部、文旅康养场景做小规模落地，股权后置</td>
+          </tr>
+          <tr>
+            <td>BrainCo</td>
+            <td>产业观察、可能的联合演示</td>
+            <td>是否补齐脑机、康复、灵巧操作或机器人末端能力</td>
+            <td>按技术交流推进，准备“运动康复 / 人机交互”协同材料</td>
+          </tr>
+          <tr>
+            <td>国投创益</td>
+            <td>政策型产业基金</td>
+            <td>是否服务乡村振兴、粮食安全、县域就业和可规模化产业</td>
+            <td>除非产品明确转向农业机器人并落到县域场景，否则不作为本轮融资对象</td>
+          </tr>
+          <tr>
+            <td>巨匠机器人</td>
+            <td>底盘、非标定制、小批量制造、售后</td>
+            <td>订单是否连续、技术接口是否清楚、付款与品质责任是否可执行</td>
+            <td>先做工程样机代工与首批试产报价，再谈联合销售</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="target">
+      <h2>二、被评估项目画像：海默欣科技与 NovaAceRobot</h2>
+      <p>公开资料显示，深圳市海默欣科技有限公司成立于 2024 年，总部位于深圳。创始人辛焕荣有约 15 年机械结构设计背景。公司旗舰产品 NovaAceRobot 把自动拾球、智能发球、激光雷达 SLAM 导航和视频录制放在同一台可移动设备上，目标用户是网球爱好者、私人教练、青少年训练营和高端家用场景。</p>
+
+      <h3>公开可见的产品与技术要点</h3>
+      <ul>
+        <li>技术栈：ROS2 / Nav2、激光雷达 SLAM、IMU 融合定位、基于 YOLO 的网球识别与多目标跟踪，边缘计算平台为 NVIDIA Jetson。</li>
+        <li>功能口径：标准球仓 60 至 80 球，可升级至 150 球以上；发球速度约 30 至 100 公里/小时；支持上旋、下旋与无旋；整机约 16.75 公斤，续航约 3 至 5 小时。</li>
+        <li>差异化主张：从“固定发球”扩展到“找球、捡球、发球、录播”闭环，减少训练中反复捡球造成的中断。</li>
+        <li>阶段：公开报道称三代功能样机已在真实球场验证，团队由单人攻坚转入视觉与产品协作；公司仍处于从样机走向首批量产和海外众筹的早期阶段。</li>
+        <li>商业化计划：以硬件销售为主，计划通过 Kickstarter 面向海外市场首发，公开目标销量为 1000 台；报道同时提到 BOM 成本已锁定、供应链已对接。截至本备忘录检索时，公开信息仍将 Kickstarter 描述为筹备中，品牌方舟 2026 年 8 月的盘点亦标注“最新融资：无”。</li>
+      </ul>
+
+      <div class="two">
+        <div class="box">
+          <h4>机构会认可的部分</h4>
+          <ul>
+            <li>痛点具体：捡球确实占用训练时间。</li>
+            <li>样机已过概念阶段，有真实球场测试口径。</li>
+            <li>创始人具备机械结构与全栈迭代记录。</li>
+            <li>海外众筹是该品类已被验证过的启动方式。</li>
+            <li>深圳供应链便于做小批量硬件。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>机构会追问的部分</h4>
+          <ul>
+            <li>捡球成功率、强光与落叶环境下的稳定性。</li>
+            <li>与庞伯特、英汉思、Acemate、一思智能相比的体验差距。</li>
+            <li>量产良率、售后、跨境认证和交付节奏。</li>
+            <li>团队是否足以同时覆盖算法、制造、品牌和海外运营。</li>
+            <li>收入、毛利、订单和专利授权状态。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        本评估只使用可检索的公开信息。未获得经审计财务数据、专利授权清单、实测成功率原始记录或已签署订单。下文“可投 / 暂缓”是策略匹配判断，不构成投资建议或机构真实决策。
+      </div>
+    </section>
+
+    <section id="market">
+      <h2>三、投资人会先看的赛道位置</h2>
+      <p>2026 年公开报道把中国 AI 网球机器人分成几层：一层是已经规模化出货的智能发球产品，代表是庞伯特、英汉思；一层是可移动、尝试对打或闭环训练的新产品，代表是 Acemate、一思智能，公开盘点也把海默欣放在这一层的更早期位置；再往上是用人形机器人验证具身智能的路线，商业化更远。</p>
+      <p>资本已经进入这个品类。庞伯特披露过 Kickstarter 超过 270 万美元，2026 年又完成数亿元 B 轮；英汉思多轮融资超过亿元；Acemate 的 Kickstarter 公开筹款约 240 万美元；一思智能完成超千万元天使轮，产品众筹超过 82 万美元。与此同时，行业评论也指出市场仍然很小，头部玩家月出货大约在千台量级，完整对抗型产品的收球稳定性仍被质疑。</p>
+      <p>因此，四家机构即使看好“体育智能化”，也会把海默欣放进一个已经有先行者、但仍缺交付口碑的早期硬件赛道里比较。海默欣的机会在于“自主拾球”这一更窄、更痛的切口；风险在于先行者已经占住品牌、渠道和众筹心智，而海默欣尚未拿出可核对的销售结果。</p>
+    </section>
+
+    <section id="brainco">
+      <h2>四、BrainCo 强脑科技</h2>
+      <p><span class="tag info">对接角色：战略投资部</span><span class="tag">主业：非侵入式脑机接口</span><span class="tag warn">对网球机器人：低匹配</span></p>
+
+      <h3>1. 投资战略与投资方向</h3>
+      <p>BrainCo（强脑科技）首先是一家产业公司。官网将其定位为非侵入式脑机接口企业，产品覆盖智能仿生膝、仿生灵巧手 Revo 系列，以及睡眠与正念类神经调控系统。公开融资用途集中在脑机接口核心技术、极限工程、产品规模化和量产。2026 年 1 月前后，公司完成约 20 亿元融资，并有港股上市相关报道；资金和团队精力优先服务自身主业。</p>
+      <p>名片显示对方设有战略投资部。结合公司公开动作，其战略投资逻辑更接近“服务主业的产业协同”，关注方向可归纳为：</p>
+      <ul>
+        <li>脑机接口上下游：传感器、算法、精密模组、康复与健康场景。</li>
+        <li>具身智能执行端：灵巧手、触觉、机器人操作与数据采集。</li>
+        <li>可规模化的医疗康复、教育和消费健康产品。</li>
+        <li>能与现有量产、认证和渠道形成闭环的合作方。</li>
+      </ul>
+      <p>公开检索中，强脑科技更多以被投企业出现，外部上市公司和产业资本投资它，是为了获得脑机与人机交互能力。其对外战略投资的完整组合缺少同等透明度。因此，评估时应按其主业战略推断，不宜把“设有战略投资部”直接等同于市场化财务基金。</p>
+
+      <h3>2. 以 BrainCo 的角度看，海默欣能否投资</h3>
+      <p><strong>结论：按当前产品形态，直接投资的可能性低。</strong>网球机器人解决的是训练效率和捡球问题，与非侵入式脑机、残障康复和灵巧手量产之间，缺少一条马上能变现的业务接口。</p>
+      <p>BrainCo 的投资委员会若认真看这个项目，通常会按下面几条过滤：</p>
+      <ul>
+        <li><strong>战略相关性：</strong>项目属于消费级服务机器人，可以归入广义具身智能，但没有脑电、肌电、神经反馈或康复处方闭环。</li>
+        <li><strong>能力复用：</strong>海默欣的 ROS2、SLAM 和 YOLO 视觉，与 BrainCo 的信号解码、假肢控制和灵巧手并非同一技术资产。</li>
+        <li><strong>阶段：</strong>强脑科技自身仍在推进量产和资本化，对外配置更可能投向能强化主业壁垒的标的，早期消费硬件的优先级靠后。</li>
+        <li><strong>回报形态：</strong>财务回报需要海默欣先完成众筹和交付；战略回报需要看到联合产品或数据接口。两者目前都还没有公开证据。</li>
+      </ul>
+
+      <h3>3. 仍可保留的沟通切口</h3>
+      <ul>
+        <li>把产品从“发球机升级版”改写成“运动表现与康复训练设备”，讨论视频记录、动作观察是否未来能接入神经或肌电反馈。这一步只能作为研究方向，不能当作现有功能。</li>
+        <li>探讨球场服务机器人在拾取、搬运上对末端执行和感知的工程经验，但要承认网球拾取与灵巧手抓取的任务差异很大。</li>
+        <li>先邀请对方看样机和数据，目标定为技术交流或联合演示，股权投资放到对方明确表达兴趣之后。</li>
+      </ul>
+      <div class="callout">
+        <strong>对 BrainCo 的一句话判断：</strong>可以见面、可以看产品，按战略投资主线推进股权的成功概率低。若强行按财务融资去谈，容易被判断为项目与对方主业错位。
+      </div>
+    </section>
+
+    <section id="chenfeng">
+      <h2>五、辰锋资本</h2>
+      <p><span class="tag info">对接角色：董事总经理</span><span class="tag">阶段：天使至 B 轮</span><span class="tag">匹配：四家里最高</span></p>
+
+      <h3>1. 投资战略与投资方向</h3>
+      <p>公开资料显示，辰锋资本对应深圳市辰锋创业投资有限公司，2018 年在深圳成立，法定代表人为黄自成。机构自我定位为赋能式全流程精品投资银行，行业上关注人工智能、企业服务和互联网经济，轮次上以天使到 B 轮的早中期为主，模式是财务顾问加跟投，覆盖私募融资、并购和直接投资。</p>
+      <p>黄自成的公开简介补充了更宽的关注面：人工智能、新能源、新消费、智能制造，以及能够较快做大营收、容易复制、适合资本运作的项目。其背景包括券商、投行和早期基金，并多次担任深圳创业路演评委。这说明辰锋的日常工作往往同时包含“帮项目融资”和“自己或联合出资”。</p>
+      <p>需要分开两家名字接近的机构：公开市场上另有“辰峰资本 / 深圳辰峰私募股权基金管理有限公司”，案例集中在半导体和硬科技。名片地址、人名和“辰锋”用字指向的是辰锋创业投资，本报告按后者评估。辰锋可核对的公开直投案例较少，对外能看到的包括对冰辰量子科技等早期项目的参与记录。因此，判断其投资方向时，应以公开定位和合伙人关注领域为准，不宜把其他同名机构的案例直接算进来。</p>
+
+      <h3>2. 以辰锋的角度看，海默欣能否投资</h3>
+      <p><strong>结论：四家里最值得推进，但更现实的成交形态是“先融资服务、后小额跟投”，单独大额领投的条件还不充分。</strong></p>
+      <p>从辰锋的筛选习惯看，海默欣有几项对得上：</p>
+      <ul>
+        <li><strong>阶段匹配：</strong>公司 2024 年成立，产品处于样机到首批量产之间，正落在天使到 Pre-A 的窗口。</li>
+        <li><strong>地域匹配：</strong>双方都在深圳，便于看样机、看供应链、看创始人。</li>
+        <li><strong>主题匹配：</strong>人工智能、智能制造、新消费和可出海硬件，都能装进辰锋公开关注的范围。网球机器人也有清晰的消费故事和众筹路径。</li>
+        <li><strong>创始人特征：</strong>机械背景、长期自研、从痛点出发，符合精品投行愿意服务的“能把产品做出来”的早期创始人画像。</li>
+      </ul>
+      <p>辰锋同时会看到这些扣分项：</p>
+      <ul>
+        <li>公开融资记录为空，缺少外部机构背书和财务透明度。</li>
+        <li>赛道已有融资规模和众筹成绩更好的对手，故事需要讲清“为什么是拾球闭环”，并用实测数据支撑。</li>
+        <li>精品投行的跟投资金通常有限，海默欣若要做首批 1000 台量产，单靠辰锋一张支票往往不够，还需要产业方或下一轮机构。</li>
+        <li>消费硬件的售后、退货和跨境交付，会直接影响早期基金能否在下一轮把项目交出去。</li>
+      </ul>
+
+      <h3>3. 建议向辰锋提出的合作结构</h3>
+      <ol>
+        <li>先请对方做一轮融资梳理：估值区间、本轮金额、可接受的稀释、需要补齐的材料清单。</li>
+        <li>用样机现场演示和连续测试数据，证明拾球、避障、发球和续航达到可交付水平。</li>
+        <li>把 Kickstarter 预热、目标台数、单价、毛利和售后预算写成可核对计划。</li>
+        <li>若对方认可，可接受“FA 成功费 + 小额跟投”或“跟投权利”，用融资结果换取下一轮话语权。</li>
+        <li>同步准备产业投资人或供应链伙伴，避免本轮只有财务顾问、没有交割资金。</li>
+      </ol>
+      <div class="callout">
+        <strong>对辰锋的一句话判断：</strong>这是四家里最应该正式递交项目的机构。对方有能力理解早期硬件，也有动力把项目推进到可融资状态。最终是否出资，取决于众筹前的产品证据和本轮交易结构是否清楚。
+      </div>
+    </section>
+
+    <section id="wantian">
+      <h2>六、万天控股（1854.HK）</h2>
+      <p><span class="tag info">对接角色：项目投资总监</span><span class="tag">属性：港股上市产业集团</span><span class="tag warn">匹配：中等，合作先于重仓</span></p>
+
+      <h3>1. 投资战略与投资方向</h3>
+      <p>中国万天控股有限公司是港股上市公司，官网将其定位为科技产业资本生态平台，实行深圳与香港双总部，并列出五大产业：现代农业及食材供应链、文商旅及新消费、生物技术及环保科技、科技金融及产业数字化、人工智能及机器人。名片上的子品牌为万天产业、万天科技、万天资本。公开招聘信息显示，万天资本拟作为产业基金管理平台，布局股权投资、产业基金和并购重组。</p>
+      <p>更需要放在财务现实里看。2026 年中期报告显示，集团上半年收入约 3.766 亿港元，同比下降，食材供应仍贡献约 95.9% 的收入；期内亏损约 3040 万港元；期末现金及现金等价物约 6380 万港元。集团出售了部分物业，转向轻资产，并成立深圳万天人工智能科技，连续签署机器人相关框架协议，方向包括商用移动机器人、具身智能与空间感知、外骨骼及智能医疗设备，以及城市治理类机器人。公司亦提出将英文名称变更方向与 Onetech 品牌对齐。</p>
+      <p>这些动作说明万天的投资方向已经从传统食品贸易，转向“用机器人、人工智能和场景渠道讲新故事”。其已披露合作多数仍是框架协议，正式权利义务有待后续合同。对外部项目，万天更像产业协同型资本：看重场景、渠道、品牌叙事和可落地的样板，单笔股权投入会受现金、主业亏损和上市公司治理约束。</p>
+
+      <h3>2. 以万天的角度看，海默欣能否投资</h3>
+      <p><strong>结论：存在战略兴趣的基础，直接大额投资的可能性中等偏低；更可行的是先做产品导入和场景试点，再视试点结果讨论少数股权或联合品牌。</strong></p>
+      <p>万天可能给出积极评价的理由：</p>
+      <ul>
+        <li>项目落在其公开五大产业中的“人工智能及机器人”，也贴近“文商旅及新消费”。</li>
+        <li>网球俱乐部、酒店、学校、康养和文旅场景，与万天正在尝试的场景落地话术接近。</li>
+        <li>深圳总部与海默欣同城，便于项目投资团队看样机、做试点。</li>
+        <li>上市公司需要可对外讲述的科技合作案例，消费级机器人比纯概念项目更容易展示。</li>
+      </ul>
+      <p>万天内部会同时卡住的理由：</p>
+      <ul>
+        <li>主业收入下滑且持续亏损，现金约 0.64 亿港元，难以支撑高风险、长周期的早期硬件重仓。</li>
+        <li>已签的机器人合作集中在外骨骼、商用移动平台和城市治理，网球消费电子并不是其已验证的渠道。</li>
+        <li>海默欣尚无规模化销售，上市公司若过早并表或大额预付，披露和减值压力更大。</li>
+        <li>万天自身的机器人能力更多体现在合作导入和场景，制造与算法并不由其内部团队主导，投后赋能有限。</li>
+      </ul>
+
+      <h3>3. 更适合万天的合作路径</h3>
+      <ol>
+        <li>先提供 2 至 5 台样机或试产机，在其可触达的酒店、会所、培训或文旅场地做付费体验。</li>
+        <li>讨论区域经销、联合品牌或场景运营分成，验证有没有真实订单。</li>
+        <li>若试点形成复购和可披露案例，再谈小额战略投资、渠道入股或下一轮联合融资。</li>
+        <li>合同上把框架合作与采购、独家、知识产权分开，避免只签意向、没有交付。</li>
+      </ol>
+      <div class="callout">
+        <strong>对万天的一句话判断：</strong>对方正在寻找可展示的机器人项目，海默欣有机会进入其合作池。现阶段把目标定成“场景和渠道合作，附带观察性投资”，比直接要求领投更符合万天的财务和战略状态。
+      </div>
+    </section>
+
+    <section id="sdic">
+      <h2>七、国投创益</h2>
+      <p><span class="tag info">对接角色：投资部现代农业团队</span><span class="tag bad">匹配：很低</span></p>
+
+      <h3>1. 投资战略与投资方向</h3>
+      <p>国投创益产业基金管理有限公司是国家开发投资集团的全资企业，成立于 2013 年，是服务乡村振兴的专业私募股权平台。官网披露其受托管理多只基金，募资规模超过 480 亿元，近年公开口径的管理规模超过 500 亿元，累计投资项目约 290 个、金额约 690 亿元。公司明确聚焦现代农业发展、资源开发利用等乡村振兴重点领域，并强调市场化运作与社会效益并重。</p>
+      <p>现代农业方向上，国投创益公开表述为构建“农业科技—种业创新—农机装备”全链条：上游支持生物育种，下游延伸到农业装备和相关产业。已披露的代表项目包括隆平生物、粮元生物，以及潍柴雷沃、新疆钵施然等农机装备企业。其投资逻辑长期避开分散的中游种养环节，把资金放在能保障粮食安全、形成产业控制力、带动县域就业的关键环节。</p>
+      <p>名片显示本次对接人来自投资部现代农业团队。对这个团队来说，可立项项目通常需要同时回答：是否属于农业科技或农机装备，是否服务粮食安全或现代农业升级，是否具备可规模化的产业地位，以及是否符合所管理基金的投向和区域要求。消费级体育机器人很难进入这套问题。</p>
+
+      <h3>2. 以国投创益的角度看，海默欣能否投资</h3>
+      <p><strong>结论：按 NovaAceRobot 当前的网球消费产品定义，国投创益现代农业团队基本不会把它作为可投项目。</strong></p>
+      <ul>
+        <li><strong>产业门类：</strong>网球训练设备属于体育消费电子，与种业、农机、农产品加工和县域产业带动没有直接关系。</li>
+        <li><strong>政策目标：</strong>基金考核包含乡村振兴、就业带动和社会效益。城市俱乐部和高端家用场景难以形成这类贡献。</li>
+        <li><strong>阶段与体量：</strong>国投创益的典型项目是成长期或具备产业地位的企业，单笔金额和尽调标准都明显高于早期消费硬件天使轮。虽然公司对部分农业科技项目有投早安排，对象仍是育种等战略科技。</li>
+        <li><strong>团队分工：</strong>即使集团层面另有先进制造或影响力基金，现代农业团队的授权范围也集中在农业主线。把网球机器人直接交给该团队，容易在初筛阶段结束。</li>
+      </ul>
+
+      <h3>3. 什么条件下才值得再接触</h3>
+      <p>只有当海默欣把已验证的自主移动、视觉识别和户外作业能力，明确迁移到农业场景，并形成可演示的农业机器人产品时，才值得重新讨论。例如果园巡检、采收辅助或田间物料搬运。即便如此，也需要田间实测、农业客户和县域落地计划，并且应由对口的农业装备投资人员评估。把网球产品包装成农业项目，不符合这类基金的尽调标准。</p>
+      <div class="callout warn">
+        <strong>对国投创益的一句话判断：</strong>本次会面可用于理解国家级产业基金的筛选标准，并建立长期联系。按现有网球机器人项目申请股权投资，预期应定为暂不匹配。
+      </div>
+    </section>
+
+    <section id="jujon">
+      <h2>八、惠州巨匠机器人：销售与制造合作评估</h2>
+      <p><span class="tag info">名片角色：总经理</span><span class="tag">能力：设计研发、生产制造、系统方案</span><span class="tag">合作判断：值得推进</span></p>
+
+      <h3>1. 巨匠是谁，和前四家的差别</h3>
+      <p>惠州巨匠机器人有限公司（JUJON）是机器人制造商和系统集成商。官网写明其业务覆盖移动机器人、多轴机械臂和非标定制，产品可预载 ROS，便于二次开发。公开介绍中，深圳侧承担研发和业务，惠州惠阳设有生产基地和展厅。产品包括面向科研教学的标准化移动底盘、室内外移动平台，以及消防、边检、产线物流等行业机器人。名片上的业务范围是设计研发、生产制造和系统方案，标语是“让做机器人变得简单”。</p>
+      <p>因此，巨匠与海默欣的关系首先是产业链合作，其次才可能涉及订单分成或联合销售。它能补上海默欣从样机走向小批量交付时最缺的制造与工程化能力。</p>
+
+      <h3>2. 销售合作的真实机会</h3>
+      <p>海默欣当前的公开计划是 Kickstarter 首发、目标 1000 台。这个数量对自建产线偏早，对纯贸易商又要求对方懂机器人售后。巨匠若能稳定完成结构件、底盘、装配和基础电控，就可以成为首批量产的制造伙伴；销售合作则建立在制造可靠之后。</p>
+
+      <p class="table-hint">表格可左右滑动查看完整内容</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>合作方向</th>
+            <th>具体内容</th>
+            <th class="nowrap">可能性</th>
+            <th>成立条件</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>工程样机与小批量代工</td>
+            <td>按海默欣图纸和 BOM，完成结构优化、装配、老化和出厂测试</td>
+            <td class="nowrap">高</td>
+            <td>图纸版本冻结、关键件清单清楚、首批数量和交期可执行</td>
+          </tr>
+          <tr>
+            <td>移动底盘与户外通过性</td>
+            <td>评估现有室内外底盘能否适配球场地面、坡度和续航，或按网球场景改底盘</td>
+            <td class="nowrap">中高</td>
+            <td>实测球场摩擦、砂土、雨后地面；载重覆盖整机约 16.75 公斤及满仓球</td>
+          </tr>
+          <tr>
+            <td>非标定制联合开发</td>
+            <td>把拾球机构、发球机构和防护外壳做成可量产结构</td>
+            <td class="nowrap">中高</td>
+            <td>知识产权归属、模具费用和改模次数事先约定</td>
+          </tr>
+          <tr>
+            <td>国内 B 端联合销售</td>
+            <td>面向俱乐部、学校、培训机构，由巨匠协助交付、安装和基础售后</td>
+            <td class="nowrap">中</td>
+            <td>产品达到稳定出货标准，并明确谁对终端客户负责</td>
+          </tr>
+          <tr>
+            <td>教育科研渠道搭售</td>
+            <td>利用巨匠在院校和 ROS 教学中的客户，销售简化版平台或教学套件</td>
+            <td class="nowrap">中</td>
+            <td>产品能拆成可二次开发的平台，且不影响消费品牌定位</td>
+          </tr>
+          <tr>
+            <td>海外众筹履约支持</td>
+            <td>协助备货、包装、备件和返修，降低众筹延期风险</td>
+            <td class="nowrap">中</td>
+            <td>认证、说明书、跨境物流和质保条款由海默欣主导并付费</td>
+          </tr>
+          <tr>
+            <td>巨匠独家包销</td>
+            <td>由巨匠买断或独家代理 NovaAceRobot</td>
+            <td class="nowrap">低</td>
+            <td>巨匠现有公开渠道以机器人产品和系统集成为主，缺少网球消费品牌运营证据</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>3. 合作可能性判断</h3>
+      <p><strong>综合判断：制造与工程化合作的可能性高，国内场景化销售合作的可能性中等，由巨匠主导品牌销售的可能性低。</strong>双方能力互补清楚：海默欣有产品定义、算法和目标用户，巨匠有底盘经验、非标定制和小批量制造。互补能降低首批量产风险，也会带来品质、交期和知识产权上的相互依赖。</p>
+      <p>巨匠愿意推进的前提，通常是看到可执行订单，而非只看到概念。建议第一次商务会谈就带上：整机结构图、关键件清单、目标成本、首批 30 至 50 台试产计划、球场测试视频，以及希望对方负责的工序边界。</p>
+
+      <h3>4. 建议的合作步骤与风险控制</h3>
+      <ol>
+        <li><strong>技术对接：</strong>双方工程师共同拆解底盘、拾球、发球、电池和防护，确认哪些外购、哪些改模、哪些必须由海默欣保留自研。</li>
+        <li><strong>试产协议：</strong>先签小批量试产和报价，不急于签独家销售。验收指标写清楚：连续运行时间、拾球成功率、发球稳定性、防水防尘和外观件一致性。</li>
+        <li><strong>质量与售后：</strong>约定不良率、返修周期、备件库存和责任划分。消费级产品的用户投诉会直接伤害众筹口碑。</li>
+        <li><strong>知识产权：</strong>海默欣保留产品定义、算法、外观和品牌；巨匠保留其原有底盘和工艺 know-how；共同改进部分单独约定归属。</li>
+        <li><strong>销售试点：</strong>制造稳定后，再选 1 至 2 个国内俱乐部或学校做联合交付，验证安装、培训和售后工时。</li>
+        <li><strong>结算：</strong>试产阶段采用预付款加验收尾款；进入批量后再谈账期。避免在没有订单的情况下让制造方垫资。</li>
+      </ol>
+
+      <div class="two">
+        <div class="box">
+          <h4>对海默欣的价值</h4>
+          <ul>
+            <li>缩短从三代样机到可交付批次的时间。</li>
+            <li>把创始人从大量结构返工中释放出来。</li>
+            <li>为众筹页面提供“可制造、可维修”的证据。</li>
+            <li>为后续融资补充供应链尽调材料。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h4>需要提前防住的风险</h4>
+          <ul>
+            <li>科研底盘的速度、噪声和防护未必满足球场消费体验。</li>
+            <li>非标定制容易出现反复改模和成本上浮。</li>
+            <li>若销售责任不清，售后会在两家公司之间来回推诿。</li>
+            <li>过早独家代理，可能限制海默欣自己的海外品牌路径。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="path">
+      <h2>九、建议的推进顺序</h2>
+      <ol>
+        <li><strong>先补证据，再谈估值。</strong>准备连续球场测试数据、故障记录、BOM 成本、目标售价、专利进度和众筹时间表。机构现在缺的是可核对结果。</li>
+        <li><strong>与巨匠启动制造评估。</strong>用试产报价和工艺可行性，证明 1000 台目标不是停留在样机。</li>
+        <li><strong>向辰锋资本正式递交项目。</strong>目标是融资方案和可能的早期跟投，同时请对方帮助梳理投资人名单。</li>
+        <li><strong>向万天控股提交场景试点方案。</strong>用少量设备和具体场地验证 B 端需求，股权讨论放在试点之后。</li>
+        <li><strong>与 BrainCo 保持技术交流。</strong>材料聚焦产品本身和可验证的协同点，不把本次会面预设成主投谈判。</li>
+        <li><strong>对国投创益如实说明项目边界。</strong>感谢农业团队的接待，保留未来农业机器人方向的再沟通可能，本轮不按融资对象推进。</li>
+      </ol>
+
+      <h3>给各对象的沟通重点</h3>
+      <p class="table-hint">表格可左右滑动查看完整内容</p>
+      <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>对象</th>
+            <th>开场应讲清的一件事</th>
+            <th>不宜作为主诉求的一件事</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>辰锋资本</td>
+            <td>产品已完成球场验证，本轮资金用于首批量产和海外众筹交付</td>
+            <td>在没有订单和成本表的情况下直接讨论高估值</td>
+          </tr>
+          <tr>
+            <td>万天控股</td>
+            <td>可在其场景网络中做小规模网球训练机器人试点</td>
+            <td>要求上市公司立即大额领投</td>
+          </tr>
+          <tr>
+            <td>BrainCo</td>
+            <td>希望了解对方战略投资的真实边界，并展示可移动服务机器人样机</td>
+            <td>把网球机器人表述成脑机接口项目</td>
+          </tr>
+          <tr>
+            <td>国投创益</td>
+            <td>请教农业装备和产业基金的立项标准</td>
+            <td>按乡村振兴项目申报消费级网球机器人</td>
+          </tr>
+          <tr>
+            <td>巨匠机器人</td>
+            <td>希望对方评估首批试产、底盘适配和售后支持的可行性与报价</td>
+            <td>在质量和知识产权未约定前承诺独家包销</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>十、依据、边界与使用说明</h2>
+      <p>本备忘录综合了以下公开信息，用于策略判断：</p>
+      <ul class="src">
+        <li>海默欣 / NovaAceRobot：36 氪公开稿（2026 年 7 月）、品牌方舟盘点（2026 年 8 月）、行业盘点稿，以及 2026 年 9 月深圳工业总会路演报道。官网域名已注册，本备忘录检索时官网未能稳定打开。</li>
+        <li>赛道对照：庞伯特融资与众筹公开报道、Acemate Kickstarter 页面、虎嗅与极客公园对网球机器人赛道的报道。</li>
+        <li>BrainCo：公司官网、2025 至 2026 年融资与港股上市相关公开报道。</li>
+        <li>辰锋资本：工商与机构简介、黄自成公开履历、Crunchbase 等对早期项目的有限记录。同名“辰峰资本”已单独识别并排除。</li>
+        <li>万天控股：公司官网、2025 年报、2026 年中期报告、机器人战略合作公告。</li>
+        <li>国投创益：公司官网、现代农业业务介绍，以及证券时报等对基金规模和投资方向的报道。</li>
+        <li>巨匠机器人：公司官网产品与商务页面。</li>
+      </ul>
+      <p>公开信息存在时滞。海默欣若已完成众筹上线、获得订单或新的融资，上述阶段判断需要按最新事实更新。四家机构的真实投资决策还取决于内部立项、基金投向、利益冲突和现场尽调，本文件不能替代对方的正式反馈。</p>
+      <p>名片中的个人电话、邮箱和私人联系方式未写入本报告。商务联系请直接使用双方已交换的名片。</p>
+    </section>
+
+    <footer class="note">
+      本文件仅供海默欣科技内部准备机构沟通使用。文中匹配度为基于公开战略与项目公开阶段的分析评分，不代表任何机构的投资承诺。
+    </footer>
+  </div>
+</body>
+</html>
